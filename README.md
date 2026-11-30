@@ -63,7 +63,7 @@ This will:
 Then:
 
 1. **Fully quit Cursor** (system tray too) and open it again
-2. Open **Blender 5.3**
+2. Open **Blender 5.3 or older**
 3. **Edit → Preferences → Add-ons** → enable **Interface: MCP for Blender**
 4. In the 3D Viewport press **N** → tab **MCP for Blender** → **Start MCP Server** (if it is not already running)
 5. In Cursor ask something like: *create a red metal sphere*
