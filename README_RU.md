@@ -2,7 +2,7 @@
 
 # mcp-blender
 
-Локальный мост между **Cursor** и **Blender 5.3** через [MCP for Blender](https://github.com/ahujasid/blender-mcp) (пакет PyPI: `mcp-for-blender`).
+Локальный мост между **Cursor** и **Blender 5.3** через [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) (пакет PyPI: `mcp-for-blender`).
 
 Cursor общается с MCP-сервером (`uvx mcp-for-blender`). Сервер подключается к сокету аддона в Blender. Из чата можно создавать объекты, материалы, свет, выполнять Python в Blender и т.д.
 
@@ -17,6 +17,7 @@ Cursor общается с MCP-сервером (`uvx mcp-for-blender`). Сер�
 | `scripts/setup.ps1` | Полная настройка Windows (uv + аддон + Cursor) |
 | `scripts/install-addon.ps1` | Копирует аддон в user-addons Blender |
 | `scripts/merge-cursor-mcp.ps1` | Добавляет `blender` в `~/.cursor/mcp.json` |
+| `scripts/create_oceanblue_sphere.py` | Демо-скрипт: создаёт металлическую сферу «океанский синий» и запускает MCP-сервер |
 
 Blender на этой машине:
 
@@ -95,6 +96,25 @@ Cursor  --stdio-->  uvx mcp-for-blender  --сокет-->  аддон Blender (MC
 - Blender должен быть открыт, сервер аддона — запущен.
 - Первый запуск `uvx` скачает пакет с PyPI; дальше быстрее.
 
+## Демо-скрипт: сфера «океанский синий»
+
+`scripts/create_oceanblue_sphere.py` создаёт демо-сцену и запускает MCP-сервер, чтобы проверить Cursor → Blender одним шагом.
+
+Что делает:
+
+- Удаляет стандартный `Cube`, если он есть
+- Создаёт UV-сферу (64 × 32 сегмента, радиус 1.0) **OceanBlueSphere** со сглаженным shading'ом
+- Назначает материал **OceanBlueMetal**: Principled BSDF, базовый цвет `(0.0, 0.345, 0.655)` ≈ `#0077BE`, metallic = 1.0, roughness = 0.18
+- Запускает MCP-сервер через `bpy.ops.blendermcp.start_server()` в таймере (первый интервал 1.5 с) — требуется включённый аддон
+
+Запустите из рабочей области **Scripting** Blender (вставьте в текстовый редактор и нажмите `Alt+P`) или из командной строки:
+
+```powershell
+"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --python scripts/create_oceanblue_sphere.py
+```
+
+Скрипт идемпотентен: если **OceanBlueSphere** уже существует, создание пропускается, а сервер остаётся запущенным (или запускается).
+
 ## Полезные команды
 
 ```powershell
@@ -105,7 +125,7 @@ Cursor  --stdio-->  uvx mcp-for-blender  --сокет-->  аддон Blender (MC
 .\scripts\merge-cursor-mcp.ps1
 
 # Обновить аддон с GitHub
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/ahujasid/blender-mcp/main/addon.py" `
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/ahujasid/mcp-for-blender/main/addon.py" `
   -OutFile ".\addon\blender_mcp.py" -UseBasicParsing
 .\scripts\install-addon.ps1
 
@@ -133,7 +153,7 @@ uvx mcp-for-blender setup
 
 ## Upstream
 
-- Репозиторий: https://github.com/ahujasid/blender-mcp
+- Репозиторий: https://github.com/ahujasid/mcp-for-blender
 - Документация: https://www.mcp-for-blender.com/
 - PyPI: `mcp-for-blender` (старое имя: `blender-mcp`)
 

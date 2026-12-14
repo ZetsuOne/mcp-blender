@@ -2,7 +2,7 @@ English | [Русский](README_RU.md)
 
 # mcp-blender
 
-Local bridge between **Cursor** and **Blender 5.3** via [MCP for Blender](https://github.com/ahujasid/blender-mcp) (`mcp-for-blender` on PyPI).
+Local bridge between **Cursor** and **Blender 5.3** via [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) (`mcp-for-blender` on PyPI).
 
 Cursor talks to the MCP server (`uvx mcp-for-blender`). The server talks to a socket opened by the Blender addon. You control the scene from chat: create objects, materials, lights, run Python in Blender, and more.
 
@@ -17,6 +17,7 @@ Cursor talks to the MCP server (`uvx mcp-for-blender`). The server talks to a so
 | `scripts/setup.ps1` | One-shot Windows setup (uv + addon + Cursor config) |
 | `scripts/install-addon.ps1` | Copy addon into Blender user addons |
 | `scripts/merge-cursor-mcp.ps1` | Merge `blender` into `~/.cursor/mcp.json` |
+| `scripts/create_oceanblue_sphere.py` | Demo script: creates an ocean-blue metallic sphere and starts the MCP server |
 
 Detected Blender on this machine:
 
@@ -95,6 +96,25 @@ Cursor  --stdio-->  uvx mcp-for-blender  --socket-->  Blender addon (MCP for Ble
 - Blender must be open with the addon server running.
 - First `uvx` run downloads the PyPI package; later starts are faster.
 
+## Demo script: ocean-blue sphere
+
+`scripts/create_oceanblue_sphere.py` builds a demo scene and starts the MCP server, so you can test Cursor → Blender in one step.
+
+What it does:
+
+- Removes the default `Cube` if present
+- Creates a UV sphere (64 × 32 segments, radius 1.0) named **OceanBlueSphere** with smooth shading
+- Assigns the material **OceanBlueMetal**: Principled BSDF, base color `(0.0, 0.345, 0.655)` ≈ `#0077BE`, metallic = 1.0, roughness = 0.18
+- Starts the MCP server via `bpy.ops.blendermcp.start_server()` in a timer (first interval 1.5 s) — requires the addon to be enabled
+
+Run it from Blender's **Scripting** workspace (paste into the text editor and press `Alt+P`), or from the command line:
+
+```powershell
+"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --python scripts/create_oceanblue_sphere.py
+```
+
+The script is idempotent: if **OceanBlueSphere** already exists, creation is skipped and the server is left running (or started).
+
 ## Useful commands
 
 ```powershell
@@ -105,7 +125,7 @@ Cursor  --stdio-->  uvx mcp-for-blender  --socket-->  Blender addon (MCP for Ble
 .\scripts\merge-cursor-mcp.ps1
 
 # Refresh addon from GitHub
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/ahujasid/blender-mcp/main/addon.py" `
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/ahujasid/mcp-for-blender/main/addon.py" `
   -OutFile ".\addon\blender_mcp.py" -UseBasicParsing
 .\scripts\install-addon.ps1
 
@@ -133,7 +153,7 @@ uvx mcp-for-blender setup
 
 ## Upstream
 
-- Repo: https://github.com/ahujasid/blender-mcp
+- Repo: https://github.com/ahujasid/mcp-for-blender
 - Docs: https://www.mcp-for-blender.com/
 - PyPI: `mcp-for-blender` (legacy alias: `blender-mcp`)
 
